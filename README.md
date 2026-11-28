@@ -9,8 +9,8 @@ A GitHub Actions workflow (`.github/workflows/site.yml`) runs **daily at 06:47 I
 (*Actions → Build & deploy → Run workflow*). It:
 
 1. pulls the latest **Medium** posts, **GitHub** repos and the **YouTube** talks playlist into `data/feeds/*.json`,
-2. commits those snapshots if anything changed (so a feed outage never breaks the site),
-3. builds and deploys to GitHub Pages.
+2. tries to commit those snapshots when they changed, so a later feed outage can fall back to the last snapshot that landed on `main`,
+3. builds and deploys to GitHub Pages with the feeds fetched in that run, even if the snapshot push is rejected.
 
 ## Editing content
 

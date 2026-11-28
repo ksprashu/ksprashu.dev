@@ -30,14 +30,18 @@ jobs:
         run: node scripts/fetch-feeds.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Best-effort. main-via-pr rejects a direct push (GH013: pull request and
+      # pr-guardian/verdict required). The build below must still deploy the feeds
+      # fetched in this job; snapshots already on main stay as they are.
       - name: Commit refreshed snapshots (if changed)
         run: |
           git config user.name "ksprashu.dev bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/feeds
-          [ -f public/avatar.png ] && git add public/avatar.png || true
+          if [ -f public/avatar.png ]; then git add public/avatar.png; fi
           if git diff --cached --quiet; then echo "No content changes"; else
-            git commit -m "chore: refresh feeds [skip ci]" && git push
+            git commit -m "chore: refresh feeds [skip ci]"
+            git push || echo "::warning title=Feed snapshots not pushed::git push to main was rejected. Building and deploying with the feeds fetched in this job. Snapshots already on main are unchanged."
           fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
