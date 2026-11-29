@@ -2,9 +2,22 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Not found · ksprashu.dev" description="Page not found">
-  <main id="main" class="wrap" style="padding:120px 24px;">
-    <p class="eyebrow">// 404</p>
-    <h1 style="font-size:2.4rem;letter-spacing:-.03em;margin:0 0 12px">Nothing here.</h1>
-    <p class="muted">That page doesn't exist. <a href="/">Head home →</a></p>
+  <div class="nav-shell">
+    <nav class="glass-nav" aria-label="Primary">
+      <a href="/" class="brand-link">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="mono brand-text">ksprashu.dev</span>
+      </a>
+      <a href="/" class="speak-trigger">Home →</a>
+    </nav>
+  </div>
+
+  <main id="main" class="not-found-wrap">
+    <div class="glass-card not-found-card">
+      <div class="mono section-kicker kicker-amber">// 404</div>
+      <h1 class="hero-gradient-text" style="font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px;">Nothing here.</h1>
+      <p class="hero-intro" style="margin-bottom: 24px;">That page doesn't exist or may have moved.</p>
+      <a href="/" class="speak-trigger">Head home →</a>
+    </div>
   </main>
 </Base>
