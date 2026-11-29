@@ -1,85 +1,279 @@
 # Hand-edited. Newest first. Fields: date (YYYY or YYYY-MM or YYYY-MM-DD), event, title (optional),
-# place (optional), kind (keynote|talk|workshop|panel|series), video/slides/link (optional URLs).
-# Talks from the YouTube playlist are pulled in automatically, so no need to repeat them here.
+# place (optional), meta (optional display override), kind (keynote|talk|workshop|panel|podcast|series),
+# gdg (optional boolean), video/slides/link (optional URLs).
+# Talks from the YouTube playlist not listed here are pulled in automatically from data/feeds/youtube-talks.json.
+- date: 2026-11
+  event: GDG Cloud Taipei & GDG Taipei Joint Meetup
+  title: Navigating the Agentic Era & Beating AI Attacks at AI Speed
+  place: Taipei
+  meta: "Nov 2026 · Taipei"
+  kind: talk
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-cloud-taipei-presents-gdg-cloud-taipei-amp-gdg-taipei-11-yue-lian-he-yue-hui-ying-zhan-agentic-era-de-xin-fa-yu-shou-hu-cheng-shi-ma-ku-de-zi-an-fang-xian
+- date: 2026
+  event: "Cloud Technical Series: Gemini at Work (APAC)"
+  title: "The Agentic Mindset: Future-Proofing Your Career as an AI-First Developer"
+  place: APAC OnAir
+  meta: "Q4 2026 · APAC OnAir"
+  kind: talk
+  link: https://cloudonair.withgoogle.com/events/apac-cts-gemini-at-work-q4-2026
+- date: 2026
+  event: DevFest 2026 Surabaya (GDG Surabaya)
+  title: Build Secure and Scalable Agent
+  place: Surabaya, Indonesia
+  meta: "2026 · Surabaya, Indonesia"
+  kind: talk
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-surabaya-presents-devfest-2026-surabaya-build-secure-and-scalable-agent/
+- date: 2026-10
+  event: Build with Gemini · Hyderabad
+  title: Keynote & Enterprise Agent Builder Tracks
+  place: Hyderabad
+  meta: "Oct 2026 · Hyderabad"
+  kind: keynote
+  link: https://cloud.google.com/events/build-with-gemini-/novotel-hicc-hyderabad?hl=id
+- date: 2026
+  event: Build with Gemini · Bangalore
+  title: Think Like a Builder & Agent-First Workflows
+  place: Bengaluru
+  meta: "2026 · Bengaluru"
+  kind: keynote
+  link: https://cloud.google.com/events/build-with-gemini-bangalore
+- date: 2026-08
+  event: "Google I/O Connect India '26"
+  title: Build production-ready agents on Google Cloud
+  place: Bengaluru
+  meta: "Aug 2026 · Bengaluru"
+  kind: talk
+  video: https://www.youtube.com/watch?v=x6IKPCpc4VM
 - date: 2026-08-04
   event: Google Builders Night · GDG Singapore
   title: Building Next-Gen AI Agents
   place: Singapore
+  meta: "Aug 2026 · Singapore"
   kind: talk
+  gdg: true
   link: https://gdg.community.dev/events/details/google-gdg-singapore-presents-google-builders-night-building-next-gen-ai-agents/
+- date: 2026-07
+  event: Telusko Zero Fluff · Google I/O Connect India
+  title: Stop Building AI Wrappers, Build Agents
+  meta: "Jul 2026 · Interview"
+  kind: podcast
+  video: https://www.youtube.com/watch?v=JOXpBgb4Wk8
 - date: 2026-06
-  event: MCP Dev Summit Bengaluru
+  event: MCP Dev Summit Bengaluru (Linux Foundation)
+  title: Architecting Internet-Scale Agent Skills with Managed MCP
   place: Bengaluru
-  kind: talk
+  meta: "Jun 2026 · Bengaluru"
+  kind: keynote
+  video: https://www.youtube.com/watch?v=jkUg7b4v9-w
   link: https://mcpbengaluru26.sched.com/speaker/ksprashanth
+- date: 2026-05
+  event: "@ksprashutv Demo"
+  title: Grill Me Skill with Antigravity
+  meta: "May 2026 · YouTube"
+  kind: talk
+  video: https://www.youtube.com/watch?v=fmNzy-NZulQ
 - date: 2026-05-26
   event: Build with AI 2026 · Google Cloud Developer Night
   title: "AI Kopitiam: Building Graph-Based Agents with ADK"
   place: Hong Kong
+  meta: "May 2026 · Hong Kong"
   kind: talk
+  gdg: true
   link: https://gdg.community.dev/events/details/google-gdg-cloud-hong-kong-presents-build-with-ai-2026-google-cloud-developer-night/
+- date: 2026-05
+  event: YourStory DevSparks 2026
+  title: Production Agentic AI Systems
+  place: Bengaluru
+  meta: "May 2026 · Bengaluru"
+  kind: talk
+  link: https://events.yourstory.com/devsparks
 - date: 2026-02
-  event: India AI Impact Summit
+  event: India AI Impact Summit 2026
+  title: Keynote · Bharat Mandapam
   place: Bharat Mandapam, New Delhi
+  meta: "Feb 2026 · New Delhi"
   kind: keynote
+  link: https://impact.indiaai.gov.in/sessions?venue=Bharat+Mandapam+-+Expo+Area&date=2026-02-18
+- date: 2026
+  event: Google Cloud Summit India Builder Connect
+  title: Experience the Power of Agentic AI (Livestream)
+  place: India
+  meta: "2026 · India"
+  kind: talk
+  link: https://cloudonair.withgoogle.com/events/google-cloud-summit-india-builder-connect-digital
 - date: 2026
   event: Builders Day, 10 APAC cities
   title: Creator and lead
+  meta: "2026 · APAC"
   kind: series
+- date: 2025-12
+  event: DevFest Udaipur 2025 (GDG Udaipur)
+  title: Featured Speaker · Cloud & Agentic AI
+  place: Udaipur
+  meta: "Dec 2025 · Udaipur"
+  kind: talk
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-udaipur-presents-devfest-udaipur-2025/
+- date: 2025
+  event: DevFest Jaipur 2025 (GDG Cloud Jaipur)
+  title: Featured Speaker · Google Cloud
+  place: Jaipur
+  meta: "2025 · Jaipur"
+  kind: talk
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-cloud-jaipur-presents-devfest-jaipur-2025/
+- date: 2025
+  event: Nasscom Agentic AI Roadshow 2025
+  title: Enterprise Agentic AI Architecture
+  place: India
+  meta: "2025 · India"
+  kind: talk
+  link: https://nasscom.in/ai/AgenticAIRoadshow/
+- date: 2025
+  event: AgentsNexus India 2025
+  title: "Speaker Spotlight: Production Agentic AI"
+  meta: "2025 · Video"
+  kind: podcast
+  video: https://www.youtube.com/watch?v=SRsfVaFzzIo
 - date: 2025-06-02
   event: Google Cloud Hong Kong Developer Night
   title: Build with and for Developers
   place: Hong Kong
+  meta: "Jun 2025 · Hong Kong"
   kind: keynote
+  gdg: true
   link: https://gdg.community.dev/events/details/google-gdg-cloud-hong-kong-presents-google-cloud-hong-kong-developer-night-2025/
 - date: 2025
   event: Databricks Data + AI Summit
+  title: Featured Session
+  meta: "2025 · Summit"
   kind: talk
   link: https://www.databricks.com/dataaisummit/speaker/prashanth-subrahmanyam
+- date: 2024-11
+  event: DevFest Udaipur 2024 (GDG Udaipur)
+  title: "Gen AI on Google Cloud: Prototype to Production"
+  place: Udaipur
+  meta: "Nov 2024 · Udaipur"
+  kind: talk
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-udaipur-presents-devfest-udaipur-2024/
+- date: 2024-11
+  event: DevFest Bangalore 2024 (GDG Bangalore)
+  title: Prototyping AI with Gemma, GenKit, and Firestore
+  place: Bengaluru
+  meta: "Nov 2024 · Bengaluru"
+  kind: talk
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-bangalore-presents-devfest-bangalore-2024/
 - date: 2024-10-06
-  event: Google Cloud Community Day Jaipur
+  event: Google Cloud Community Day Jaipur 2024
   title: Prototype to Production with GenAI on Google Cloud
   place: Jaipur
+  meta: "Oct 2024 · Jaipur"
   kind: keynote
+  gdg: true
   link: https://gdg.community.dev/events/details/google-gdg-cloud-jaipur-presents-google-cloud-community-day-2024-jaipur-edition
 - date: 2024-09-14
   event: Days of Cloud · GDG Cloud Bengaluru
   title: "GenAI on Google Cloud: Prototype to Production"
   place: Bengaluru
+  meta: "Sept 2024 · Bengaluru"
   kind: talk
+  gdg: true
   link: https://gdg.community.dev/events/details/google-gdg-cloud-bengaluru-presents-days-of-cloud-series-1
 - date: 2024-08-17
-  event: Google Cloud Community Day Kolkata
+  event: Google Cloud Community Day Kolkata 2024
   title: "GenAI on Google Cloud: Prototype to Production"
   place: Kolkata
+  meta: "Aug 2024 · Kolkata"
   kind: talk
+  gdg: true
   link: https://ccd2024.gdgcloudkol.org/schedule
+- date: 2024
+  event: Google Cloud Community Day Indore 2024
+  title: "GenAI on Google: Prototype to Production"
+  place: Indore
+  meta: "2024 · Indore"
+  kind: talk
+  gdg: true
+  video: https://www.youtube.com/watch?v=H-If5uL8gQM
 - date: 2024-04-24
   event: Great International Developer Summit 2024
   title: Discover and Deploy Open and Third-Party Models on Vertex AI
   place: Bengaluru
+  meta: "Apr 2024 · Bengaluru"
   kind: talk
   link: https://saltmarch.com/speaker/prashanth-subrahmanyam
 - date: 2024
+  event: "GDG on Campus · Build with AI: The Talk Show"
+  title: Developer Panel & AI Q&A
+  place: India
+  meta: "2024 · India"
+  kind: panel
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-on-campus-viswajyothi-college-of-engineering-and-technology-vazhakulam-india-presents-build-with-ai-the-talk-show-1/
+- date: 2024
+  event: AI for Impact APAC Hackathon 2024
+  title: "Panel Discussion on 'AI for Social Good'"
+  meta: "2024 · APAC Panel"
+  kind: panel
+  video: https://www.youtube.com/watch?v=wMUeYJl7Kvg
+- date: 2024
   event: Gemini Code Assist global roadshow, 33 cities
   title: Content owner and keynote speaker
+  meta: "2024 · Global"
   kind: series
+- date: 2023
+  event: DevFest Bangalore 2023 (GDG Bangalore)
+  title: Opening Keynote · Cloud & AI for Developers
+  place: Bengaluru
+  meta: "2023 · Bengaluru"
+  kind: keynote
+  gdg: true
+  link: https://gdg.community.dev/events/details/google-gdg-bangalore-presents-devfest-bangalore-2023/
 - date: 2023-04-26
   event: Great International Developer Summit 2023
   title: Future with Large Language Models
   place: Bengaluru
+  meta: "Apr 2023 · Bengaluru"
   kind: talk
-  video: https://saltmarch.com/watch/future-with-large-language-models
+  video: https://www.youtube.com/watch?v=mdhAhFYQuqM
+  link: https://saltmarch.com/watch/future-with-large-language-models
+- date: 2023
+  event: The Cloud Pilot Podcast
+  title: Land Your First Tech Manager Job (Googler Tips)
+  meta: "Podcast Episode"
+  kind: podcast
+  video: https://www.youtube.com/watch?v=Gop9uGqZFI0
+- date: 2022
+  event: GDG Cloud Mumbai
+  title: "Keynote: Riding the wave of Cloud Innovation"
+  place: Mumbai
+  meta: "Mumbai · Keynote"
+  kind: keynote
+  gdg: true
+  video: https://www.youtube.com/watch?v=93sTbaA6ssc
 - date: 2022-09-30
   event: Open Source India 2022
   title: Open Source, Open Data, and Open Cloud
   place: Bengaluru
+  meta: "Sept 2022 · Bengaluru"
   kind: keynote
   video: https://www.youtube.com/watch?v=tRipwxPO508
 - date: 2022
-  event: Google Cloud Next '22
-  title: Build Event-driven Apps (BLD201)
+  event: Open Source India · Supply Chain Security
+  title: Building Trust in your Software Supply Chain with SLSA
+  meta: "2022 · Session"
   kind: talk
+  video: https://www.youtube.com/watch?v=XBdvWY_iTWg
+- date: 2022
+  event: "Google Cloud Next '22 & Terem API Series"
+  title: "Build Event-driven Apps (BLD201) · What Makes A Public API Good to Work With"
+  meta: "2022 · Session & Interview"
+  kind: talk
+  video: https://www.youtube.com/watch?v=f142MARU_QA
   link: https://cloud.withgoogle.com/next/22/catalog?session=BLD201
 - date: 2019
   event: Google Cloud Summit

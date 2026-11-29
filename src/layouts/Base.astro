@@ -32,7 +32,7 @@ const csp = [
 ].join('; ');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,7 +42,7 @@ const csp = [
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#070B14" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -53,24 +53,9 @@ const csp = [
     <meta name="twitter:creator" content="@ksprashu" />
     <link rel="me" href="https://github.com/ksprashu" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
-    <script is:inline>
-      try {
-        const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
-    <script is:inline>
-      document.querySelector('.theme')?.addEventListener('click', () => {
-        const root = document.documentElement;
-        const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        const next = current === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try { localStorage.setItem('theme', next); } catch (e) {}
-      });
-    </script>
   </body>
 </html>

@@ -1,224 +1,724 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import { profile, now, posts, github, talks, talkVideos, journey, impact, hasHeadshot, hasAvatar, fmtDate } from '../lib/data';
+import {
+  profile,
+  spotlights,
+  stages,
+  normalizedTalks,
+  normalizedPosts,
+  normalizedRepos,
+  journey,
+  nowCards,
+  impact,
+} from '../lib/data';
 
-const photo = hasHeadshot ? '/headshot.jpg' : hasAvatar ? '/avatar.png' : null;
-const latestPosts = posts.slice(0, 6);
-const videos = [...talkVideos].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+const totalTalks = normalizedTalks.length;
+const totalKeynotes = normalizedTalks.filter((t) => t.keynote).length;
+const totalPodcasts = normalizedTalks.filter((t) => t.podcast).length;
+const totalPosts = normalizedPosts.length;
+const totalRepos = normalizedRepos.length;
+const featuredCount = normalizedRepos.filter((r) => r.group === 'featured').length;
+const recentCount = normalizedRepos.filter((r) => r.group === 'recent').length;
+const hasEarlierPre2022 = normalizedTalks.some((t) => t.bucket === 'earlier');
 
-const byYear = new Map<string, typeof talks>();
-for (const t of talks) {
-  const y = t.date.slice(0, 4);
-  byYear.set(y, [...(byYear.get(y) ?? []), t]);
-}
-const allYears = [...byYear.entries()].sort((a, b) => b[0].localeCompare(a[0]));
-const years = allYears.filter(([y]) => Number(y) >= 2022);
-const earlier = allYears.filter(([y]) => Number(y) < 2022);
-const description = `${profile.name}, ${profile.role}, ${profile.org}. ${profile.thesis}`;
-const thesis = profile.thesis.replace('in production', '<em>in production</em>');
-const updated = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
-const facts = [
-  ['Now', `${profile.role}, ${profile.org}`],
-  ['Before', 'Google Pay · Apigee · SAP Labs'],
-  ['Focus', 'MCP · multi-agent systems · context engineering · evals'],
-  ['Based in', profile.location],
-];
+const playlistUrl = `https://www.youtube.com/playlist?list=${profile.youtube.talks_playlist}`;
+const linkedinUrl = profile.links.find((l) => l.icon === 'linkedin')?.url ?? 'https://www.linkedin.com/in/ksprashu/';
+const xUrl = profile.links.find((l) => l.icon === 'x')?.url ?? 'https://x.com/ksprashu';
+const shortCity = profile.location.split(',')[0].trim();
+const description = `${profile.name}, ${profile.role} at ${profile.org}. Keynotes, GDG & DevFest talks, Medium writing, and open-source agentic AI.`;
+const updated = new Date().toLocaleDateString('en-GB', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'Asia/Kolkata',
+});
+
+const searchIndexJson = JSON.stringify({
+  talks: normalizedTalks.map((t) => ({
+    type: t.gdg ? 'GDG' : t.podcast ? 'PODCAST' : 'TALK',
+    title: t.title ? `${t.event}: ${t.title}` : t.event,
+    sub: t.meta,
+    url: t.url,
+  })),
+  posts: normalizedPosts.map((p) => ({
+    type: 'BLOG',
+    title: p.title,
+    sub: p.formattedDate,
+    url: p.url,
+  })),
+  repos: normalizedRepos.map((r) => ({
+    type: 'REPO',
+    title: r.name,
+    sub: r.desc,
+    url: r.url,
+  })),
+}).replace(/</g, '\\u003c');
 ---
-<Base title={`${profile.name} · ${profile.handle}`} description={description}>
-  <nav class="nav" aria-label="Primary">
-    <div class="wrap">
-      <a class="brand" href="/">ksprashu<span>.dev</span></a>
-      <ul>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#building">Building</a></li>
-        <li><a href="#speaking">Speaking</a></li>
-        <li><a href="#journey">Journey</a></li>
-      </ul>
-      <button class="theme" type="button" aria-label="Toggle dark mode">
-        <span class="sun"><Icon name="sun" size={16} /></span>
-        <span class="moon"><Icon name="moon" size={16} /></span>
-      </button>
-    </div>
-  </nav>
+<Base title={`${profile.name} · ${profile.handle}.dev`} description={description}>
+  <!-- Floating Glass Top Navigation -->
+  <div class="nav-shell">
+    <nav class="glass-nav" aria-label="Primary">
+      <a href="#top" class="brand-link">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="mono brand-text">ksprashu.dev</span>
+      </a>
 
-  <main id="main">
-    <header class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-main">
-          <p class="eyebrow">// hi, I'm {profile.handle}</p>
-          <h1>{profile.name}</h1>
-          <p class="thesis" set:html={thesis} />
-          <p class="intro">{profile.intro}</p>
-          <div class="links">
-            {profile.links.map((l) => (
-              <a class="pill" href={l.url} rel="me noopener" target="_blank"><Icon name={l.icon} size={16} /> {l.label}</a>
-            ))}
-          </div>
-        </div>
-        <aside class="glance" aria-label="At a glance">
-          {photo && <img class="photo" src={photo} alt={`Portrait of ${profile.name}`} width="132" height="132" />}
-          <dl>
-            {facts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
-          </dl>
-        </aside>
+      <div class="nav-links" id="top-nav-links">
+        <a href="#speaking" class="nav-link active" data-nav-target="speaking">Speaking</a>
+        <a href="#writing" class="nav-link" data-nav-target="writing">Writing</a>
+        <a href="#building" class="nav-link" data-nav-target="building">Building</a>
+        <a href="#journey" class="nav-link" data-nav-target="journey">Journey</a>
       </div>
-    </header>
 
-    <section class="block" id="now" aria-labelledby="now-h">
-      <div class="wrap split">
-        <div class="head"><h2 id="now-h"><small>// now</small>What I'm working on</h2></div>
-        <div class="now" set:html={now} />
+      <div class="nav-actions">
+        <button id="open-search" type="button" class="search-trigger mono" aria-label="Open search">
+          <span>Search</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+        <button id="open-speak-modal" type="button" class="speak-trigger">
+          <span>Invite to Speak</span>
+        </button>
       </div>
-    </section>
+    </nav>
+  </div>
 
-    {latestPosts.length > 0 && (
-      <section class="block" id="writing" aria-labelledby="writing-h">
-        <div class="wrap">
-          <div class="head">
-            <h2 id="writing-h"><small>// writing</small>Latest from Medium</h2>
-            <a class="more" href="https://ksprashu.medium.com" target="_blank" rel="noopener">All posts <Icon name="arrow" size={14} /></a>
-          </div>
-          <ol class="posts">
-            {latestPosts.map((p) => (
-              <li class="post">
-                <time datetime={p.date}>{fmtDate(p.date, { day: 'numeric', month: 'short', year: 'numeric' })}</time>
-                <a class="t" href={p.url} target="_blank" rel="noopener">{p.title}</a>
-                {p.excerpt && <p>{p.excerpt}</p>}
-                {p.tags?.length > 0 && <div class="tags">{p.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}</div>}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    )}
-
-    {github.items.length > 0 && (
-      <section class="block" id="building" aria-labelledby="building-h">
-        <div class="wrap">
-          <div class="head">
-            <h2 id="building-h"><small>// building</small>Open source</h2>
-            <a class="more" href="https://github.com/ksprashu?tab=repositories" target="_blank" rel="noopener">All repos <Icon name="arrow" size={14} /></a>
-          </div>
-          <div class="grid">
-            {github.items.map((r) => (
-              <a class="card" href={r.url} target="_blank" rel="noopener">
-                <h3>{r.name}</h3>
-                <p>{r.description}</p>
-                <div class="meta">
-                  {r.language && <span>{r.language}</span>}
-                  {r.stars > 0 && <span><Icon name="star" size={12} /> {r.stars}</span>}
-                </div>
-              </a>
-            ))}
-          </div>
-          {github.recent.length > 0 && (
-            <>
-              <p class="subhead">// recently started</p>
-              <ul class="compact">
-                {github.recent.map((r) => (
-                  <li><a href={r.url} target="_blank" rel="noopener">{r.name}</a><span>{r.description}</span></li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-      </section>
-    )}
-
-    <section class="block" id="speaking" aria-labelledby="speaking-h">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="speaking-h"><small>// speaking</small>Talks &amp; keynotes</h2>
-          <a class="more" href="https://www.youtube.com/playlist?list=PLH75nbpHhCqH4hmSthkriN8lMWZpKHYtr" target="_blank" rel="noopener">Watch the playlist <Icon name="arrow" size={14} /></a>
-        </div>
-        {videos.length > 0 && (
-          <div class="videos">
-            {videos.map((v) => (
-              <a class="video" href={v.url} target="_blank" rel="noopener">
-                <div class="thumb">
-                  <img src={v.thumb} alt="" loading="lazy" width="480" height="270" />
-                  <span class="play"><Icon name="play" size={14} /></span>
-                </div>
-                <h3>{v.title}</h3>
-              </a>
-            ))}
-          </div>
-        )}
-        {[years, earlier].map((group, gi) => {
-          const list = (
-            <div class="years">
-              {group.map(([year, items]) => (
-                <div class="year">
-                  <h3>{year}</h3>
-                  <div class="talks">
-                    {items.map((t) => (
-                      <div class="talk">
-                        <div class="ev">{t.event}</div>
-                        {t.title && <div class="ti">{t.title}</div>}
-                        <div class="sub">
-                          {t.kind && t.kind !== 'talk' && <span class="badge">{t.kind}</span>}
-                          {t.date.length > 4 && <span>{fmtDate(t.date)}</span>}
-                          {t.place && <span>{t.place}</span>}
-                          {t.video && <a href={t.video} target="_blank" rel="noopener">▶ Watch</a>}
-                          {t.slides && <a href={t.slides} target="_blank" rel="noopener">Slides</a>}
-                          {t.link && !t.video && <a href={t.link} target="_blank" rel="noopener">Event</a>}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          );
-          return gi === 0 ? list : group.length > 0 && (
-            <details class="earlier"><summary>Earlier talks, {group.at(-1)[0]} to {group[0][0]}</summary>{list}</details>
-          );
-        })}
+  <!-- Main Content -->
+  <main id="main" class="page-main">
+    <!-- HERO SECTION -->
+    <section id="top" class="hero section-target">
+      <div class="hero-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{profile.role} · {profile.org}</span>
+        <span class="hero-sep" aria-hidden="true">·</span>
+        <span class="hero-loc">{shortCity}</span>
       </div>
-    </section>
 
-    <section class="block" id="journey" aria-labelledby="journey-h">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="journey-h"><small>// journey</small>20+ years of building systems that have to work</h2>
-          <a class="more" href="https://www.linkedin.com/in/ksprashu/" target="_blank" rel="noopener">LinkedIn <Icon name="arrow" size={14} /></a>
-        </div>
-        <ol class="timeline">
-          {journey.map((j) => (
-            <li class="stop">
-              <div class="who">
-                <h3>{j.org}</h3>
-                <div class="r">{j.role}</div>
-                <div class="p">{j.period}</div>
-              </div>
-              <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+      <h1 class="hero-gradient-text">{profile.name}</h1>
 
-    <section class="block" id="impact" aria-labelledby="impact-h">
-      <div class="wrap">
-        <div class="head"><h2 id="impact-h"><small>// beyond work</small>Tech for people</h2></div>
-        <div class="impact">
-          {impact.map((i) => (
-            <div class="card"><h3>{i.title}</h3><p>{i.text}</p></div>
-          ))}
-        </div>
-      </div>
-    </section>
-  </main>
+      <p class="hero-thesis">{profile.thesis}</p>
+      <p class="hero-intro">{profile.intro}</p>
 
-  <footer>
-    <div class="wrap">
-      <div class="links">
+      <!-- Direct Social Strip -->
+      <div class="social-strip">
         {profile.links.map((l) => (
-          <a class="pill" href={l.url} rel="me noopener" target="_blank" aria-label={l.label}><Icon name={l.icon} size={15} /></a>
+          <a
+            href={l.url}
+            target="_blank"
+            rel="me noopener noreferrer"
+            class={`social-pill mono glass-card${l.featured ? ' featured' : ''}`}
+          >
+            {l.display ?? l.label}
+          </a>
         ))}
       </div>
-      <div class="mono">Static site · refreshed daily · last built {updated}</div>
+
+      <!-- DevRel Role-Relevant Proof Bar -->
+      <div class="stats-grid" id="devrel-stats">
+        <a href="#speaking" class="glass-card stat-card">
+          <div class="stat-value tone-amber" id="stat-talks">{totalTalks}+</div>
+          <div class="stat-title">Talks &amp; Meetups</div>
+          <div class="stat-sub">GDG, DevFest &amp; Summits</div>
+        </a>
+        <a href="#speaking" class="glass-card stat-card">
+          <div class="stat-value tone-amber" id="stat-keynotes">{totalKeynotes}+</div>
+          <div class="stat-title">Keynotes</div>
+          <div class="stat-sub">India &amp; APAC stages</div>
+        </a>
+        <a href="#writing" class="glass-card stat-card">
+          <div class="stat-value tone-sky" id="stat-blogs">{totalPosts}+</div>
+          <div class="stat-title">Deep-Dive Blogs</div>
+          <div class="stat-sub">Medium · Agentic AI</div>
+        </a>
+        <a href="#building" class="glass-card stat-card">
+          <div class="stat-value tone-indigo" id="stat-repos">{totalRepos}</div>
+          <div class="stat-title">Open-Source Repos</div>
+          <div class="stat-sub">MCP, Skills &amp; Tools</div>
+        </a>
+        <a href="#speaking" class="glass-card stat-card stat-card-span">
+          <div class="stat-value tone-emerald" id="stat-podcasts">{totalPodcasts}</div>
+          <div class="stat-title">Podcasts &amp; Panels</div>
+          <div class="stat-sub">Interviews &amp; Talk Shows</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SPEAKING, GDG MEETUPS & KEYNOTES -->
+    <section id="speaking" class="section-target" aria-labelledby="speaking-h">
+      <div class="section-head tight">
+        <div>
+          <div class="mono section-kicker kicker-amber">01 · On Stage &amp; On Air</div>
+          <h2 id="speaking-h" class="section-title">Keynotes, DevFests &amp; GDG Talks</h2>
+        </div>
+        <a href={playlistUrl} target="_blank" rel="noopener noreferrer" class="playlist-btn mono">
+          <span>▶ Full Public Talks Playlist</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- APAC Stage Footprint Strip -->
+      <div class="stages-strip mono">
+        <span class="stages-label">STAGES:</span>
+        {stages.map((city) => <span class="stage-chip">{city}</span>)}
+      </div>
+
+      <!-- 3 Featured Video Spotlight Cards -->
+      <div class="spotlight-grid">
+        {spotlights.map((s) => (
+          <a href={s.url} target="_blank" rel="noopener noreferrer" class="glass-card spotlight-card">
+            <div class={`thumb-wrap ${s.fallback}`}>
+              <img
+                src={`https://i.ytimg.com/vi/${s.id}/maxresdefault.jpg`}
+                data-fallback-src={`https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`}
+                alt={s.title}
+                class="thumb-img"
+                loading="lazy"
+                width="480"
+                height="270"
+              />
+              <div class="thumb-scrim"></div>
+              <span class={`thumb-badge mono ${s.badgeTone}`}>{s.badge}</span>
+              <span class="play-overlay" aria-hidden="true">
+                <span class="play-circle">▶</span>
+              </span>
+            </div>
+            <div class="spotlight-body">
+              <div>
+                <div class="mono spotlight-meta">{s.meta}</div>
+                <h3 class="spotlight-title">{s.title}</h3>
+                <p class="spotlight-summary">{s.summary}</p>
+              </div>
+              <div class="spotlight-foot mono">
+                <span>{s.channel}</span>
+                <span class="watch-cta">Watch ↗</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Filter Pills for Complete Speaking & Community Catalog -->
+      <div class="talk-toolbar">
+        <div class="filter-group" id="talk-filters">
+          <button type="button" data-talk-filter="all" class="pill-btn active">All</button>
+          <button type="button" data-talk-filter="gdg" class="pill-btn">GDG, DevFest &amp; CCD</button>
+          <button type="button" data-talk-filter="keynote" class="pill-btn">Keynotes</button>
+          <button type="button" data-talk-filter="video" class="pill-btn">▶ Videos</button>
+          <button type="button" data-talk-filter="podcast" class="pill-btn">Podcasts &amp; Panels</button>
+          <button type="button" data-talk-filter="2026" class="pill-btn">2026</button>
+          <button type="button" data-talk-filter="2024-2025" class="pill-btn">2024-2025</button>
+          <button type="button" data-talk-filter="2022-2023" class="pill-btn">2022-2023</button>
+          {hasEarlierPre2022 && (
+            <button type="button" data-talk-filter="earlier" class="pill-btn">2013-2019</button>
+          )}
+        </div>
+        <span id="talk-count-label" class="mono count-label">Showing {totalTalks} of {totalTalks}</span>
+      </div>
+
+      <div id="talks-list" class="glass-card talks-list">
+        {normalizedTalks.map((t) => (
+          <a
+            href={t.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="talk-row"
+            data-talk-item
+            data-gdg={t.gdg ? '1' : '0'}
+            data-keynote={t.keynote ? '1' : '0'}
+            data-video={t.video ? '1' : '0'}
+            data-podcast={t.podcast ? '1' : '0'}
+            data-bucket={t.bucket}
+          >
+            <div class="talk-main">
+              <div class="talk-headline">
+                <span class="talk-event">{t.event}</span>
+                {t.keynote && <span class="mono talk-badge badge-keynote">KEYNOTE</span>}
+                {t.gdg && <span class="mono talk-badge badge-gdg">GDG</span>}
+                {t.podcast && <span class="mono talk-badge badge-podcast">PODCAST / PANEL</span>}
+                {t.video && <span class="mono talk-badge badge-watch">▶ WATCH</span>}
+              </div>
+              {t.title && <div class="talk-sub">{t.title}</div>}
+            </div>
+            <div class="mono talk-meta">
+              <span>{t.meta}</span>
+              <span class="talk-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- SECTION 2: WRITING ON MEDIUM -->
+    {totalPosts > 0 && (
+      <section id="writing" class="section-target" aria-labelledby="writing-h">
+        <div class="section-head">
+          <div>
+            <div class="mono section-kicker kicker-sky">02 · Practitioner Essays</div>
+            <h2 id="writing-h" class="section-title">Latest Writing on Medium</h2>
+          </div>
+          <div class="filter-group" id="writing-filters">
+            <button type="button" data-post-filter="all" class="pill-btn active">All ({totalPosts})</button>
+            <button type="button" data-post-filter="antigravity" class="pill-btn">Antigravity</button>
+            <button type="button" data-post-filter="gemini-cli" class="pill-btn">Gemini CLI</button>
+            <button type="button" data-post-filter="production" class="pill-btn">UI &amp; Production</button>
+            <a href="https://ksprashu.medium.com" target="_blank" rel="noopener noreferrer" class="more-link mono">
+              All posts ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="writing-grid" class="writing-grid">
+          {normalizedPosts.map((p) => (
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card post-card"
+              data-post-item
+              data-categories={p.categories.join(',')}
+            >
+              <div>
+                <div class="post-top mono">
+                  <span>{p.formattedDate}</span>
+                  <span class="post-medium">Medium ↗</span>
+                </div>
+                <h3 class="post-title">{p.title}</h3>
+                {p.excerpt && <p class="post-excerpt">{p.excerpt}</p>}
+              </div>
+              {p.tags.length > 0 && (
+                <div class="tag-row">
+                  {p.tags.map((tag) => <span class="mono tag-chip">#{tag}</span>)}
+                </div>
+              )}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- SECTION 3: BUILDING / OPEN SOURCE -->
+    {totalRepos > 0 && (
+      <section id="building" class="section-target" aria-labelledby="building-h">
+        <div class="section-head">
+          <div>
+            <div class="mono section-kicker kicker-indigo">03 · Open Source</div>
+            <h2 id="building-h" class="section-title">Building in Public</h2>
+          </div>
+          <div class="filter-group" id="repo-filters">
+            <button type="button" data-repo-filter="all" class="pill-btn active">All ({totalRepos})</button>
+            <button type="button" data-repo-filter="featured" class="pill-btn">Flagship &amp; Pinned ({featuredCount})</button>
+            <button type="button" data-repo-filter="recent" class="pill-btn">Recently Started ({recentCount})</button>
+            <a href="https://github.com/ksprashu?tab=repositories" target="_blank" rel="noopener noreferrer" class="more-link mono">
+              All repos ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="repo-grid" class="repo-grid">
+          {normalizedRepos.map((r) => (
+            <a
+              href={r.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card repo-card"
+              data-repo-item
+              data-group={r.group}
+            >
+              <div>
+                <div class="repo-head">
+                  <span class="mono repo-name">{r.name}</span>
+                  <span class={`mono repo-badge${r.group === 'recent' ? ' recent' : ''}`}>{r.badge}</span>
+                </div>
+                <p class="repo-desc">{r.desc}</p>
+              </div>
+              <div class="repo-foot mono">
+                <span>{r.lang}</span>
+                <span>{r.stars !== null ? `★ ${r.stars}` : 'GitHub ↗'}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- SECTION 4: VISUAL CAREER TIMELINE -->
+    <section id="journey" class="section-target" aria-labelledby="journey-h">
+      <div class="journey-head">
+        <div class="mono section-kicker kicker-amber">04 · The Arc</div>
+        <h2 id="journey-h" class="section-title">20+ Years of Building Systems That Work</h2>
+        <p class="journey-sub">From ABAP compilers and enterprise APIs to high-scale payments and leading Google Cloud Developer Advocacy across APAC.</p>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="timeline-spine" aria-hidden="true"></div>
+        <div class="timeline-list" id="visual-timeline">
+          {journey.map((era, idx) => {
+            const isRight = idx % 2 === 1;
+            const isOpen = idx === 0;
+            return (
+              <div class={`era-card${isOpen ? ' active-era' : ''}`} data-era-card={era.id}>
+                <button
+                  type="button"
+                  data-era-toggle={era.id}
+                  aria-label={`Toggle ${era.org}`}
+                  aria-expanded={isOpen ? 'true' : 'false'}
+                  class={`era-node dot-${era.theme}`}
+                ></button>
+
+                <div class="era-grid">
+                  <div class={isRight ? 'era-right' : 'era-left'}>
+                    <div class="glass-card era-box" data-era-toggle={era.id}>
+                      <div class="era-top">
+                        <span class={`mono era-years grad-${era.theme}`}>{era.years}</span>
+                        <span class="mono era-chapter">{era.chapter}</span>
+                      </div>
+                      <h3 class="era-org">{era.org}</h3>
+                      <div class="era-role">{era.role}</div>
+
+                      <div class="era-tags">
+                        {era.tags.map((t) => <span class="mono era-tag">{t}</span>)}
+                      </div>
+
+                      <ul class="era-bullets" hidden={!isOpen}>
+                        {era.points.map((b) => <li>{b}</li>)}
+                      </ul>
+                      <div class="mono era-toggle-label">
+                        <span data-era-label>{isOpen ? 'Hide highlights ▲' : 'View highlights ▼'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: NOW + BEYOND WORK -->
+    <section class="bottom-split" aria-label="Current focus and beyond work">
+      <div class="bottom-now col-stack">
+        <div class="mono section-kicker kicker-emerald">Right Now</div>
+        <h3 class="sub-heading">What I'm deep into</h3>
+        <div class="now-stack">
+          {nowCards.map((card) => (
+            <div class="glass-card now-card">
+              <div class="mono now-kicker">{card.label}</div>
+              <p class="now-copy" set:html={card.html} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bottom-impact col-stack">
+        <div class="mono section-kicker kicker-sky">Beyond Work</div>
+        <h3 class="sub-heading">Tech for people</h3>
+        <div class="impact-grid">
+          {impact.map((item) => (
+            <div class="glass-card impact-card">
+              <div class="impact-title">{item.title}</div>
+              <p class="impact-text">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer mono">
+      <span>ksprashu.dev · {profile.name} · {profile.location}</span>
+      <span>Static site · refreshed daily · updated {updated}</span>
+    </footer>
+  </main>
+
+  <!-- Command Palette Search Modal -->
+  <div id="search-modal" class="modal-backdrop search-align" hidden role="dialog" aria-modal="true" aria-label="Search site">
+    <div class="modal-panel">
+      <div class="search-header">
+        <span class="mono search-badge">⌘K</span>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search talks, GDG events, blogs, or repos..."
+          class="search-input"
+          autocomplete="off"
+        />
+        <button id="close-search" type="button" class="modal-close">Esc</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
     </div>
-  </footer>
+  </div>
+
+  <!-- Invite to Speak Modal -->
+  <div id="speak-modal" class="modal-backdrop speak-align" hidden role="dialog" aria-modal="true" aria-labelledby="speak-modal-title">
+    <div class="modal-panel speak-panel">
+      <div class="speak-head">
+        <div>
+          <div class="mono speak-kicker">Speaker Press Kit</div>
+          <h3 id="speak-modal-title" class="speak-title">Invite Prashanth to Speak</h3>
+        </div>
+        <button id="close-speak-modal" type="button" class="modal-close">Close</button>
+      </div>
+      <p class="speak-avail">{profile.speaker_availability}</p>
+      <div class="bio-box">
+        <div class="bio-bar">
+          <span class="mono bio-label">Official Speaker Bio</span>
+          <button id="copy-bio-btn" type="button" class="mono copy-bio-btn">Copy Bio</button>
+        </div>
+        <p id="speaker-bio-text" class="bio-text">{profile.speaker_bio}</p>
+      </div>
+      <div class="speak-actions">
+        <a href={playlistUrl} target="_blank" rel="noopener noreferrer" class="speak-action-primary">Talks Playlist ↗</a>
+        <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" class="speak-action-secondary">LinkedIn ↗</a>
+        <a href={xUrl} target="_blank" rel="noopener noreferrer" class="speak-action-secondary">X ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="search-index" set:html={searchIndexJson} />
+
+  <script is:inline>
+    (() => {
+      // Fallback for YouTube maxresdefault thumbnails
+      document.querySelectorAll('img[data-fallback-src]').forEach((img) => {
+        const swap = () => {
+          const fb = img.getAttribute('data-fallback-src');
+          if (fb && img.src !== fb) img.src = fb;
+        };
+        img.addEventListener('error', swap, { once: true });
+        if (img.complete && img.naturalWidth <= 120) swap();
+      });
+
+      // Talk filtering
+      const talkRows = Array.from(document.querySelectorAll('[data-talk-item]'));
+      const talkButtons = Array.from(document.querySelectorAll('[data-talk-filter]'));
+      const talkCountLabel = document.getElementById('talk-count-label');
+
+      function filterTalks(filter) {
+        let shown = 0;
+        talkRows.forEach((row) => {
+          let match = true;
+          if (filter === 'gdg') match = row.dataset.gdg === '1';
+          else if (filter === 'keynote') match = row.dataset.keynote === '1';
+          else if (filter === 'video') match = row.dataset.video === '1';
+          else if (filter === 'podcast') match = row.dataset.podcast === '1';
+          else if (filter !== 'all') match = row.dataset.bucket === filter;
+          row.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (talkCountLabel) {
+          talkCountLabel.textContent = 'Showing ' + shown + ' of ' + talkRows.length;
+        }
+        talkButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.talkFilter === filter);
+        });
+      }
+
+      document.getElementById('talk-filters')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-talk-filter]');
+        if (btn) filterTalks(btn.dataset.talkFilter);
+      });
+
+      // Post filtering
+      const postCards = Array.from(document.querySelectorAll('[data-post-item]'));
+      const postButtons = Array.from(document.querySelectorAll('[data-post-filter]'));
+
+      document.getElementById('writing-filters')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-post-filter]');
+        if (!btn) return;
+        const filter = btn.dataset.postFilter;
+        postCards.forEach((card) => {
+          const cats = (card.dataset.categories || '').split(',').filter(Boolean);
+          card.hidden = filter !== 'all' && !cats.includes(filter);
+        });
+        postButtons.forEach((b) => b.classList.toggle('active', b.dataset.postFilter === filter));
+      });
+
+      // Repo filtering
+      const repoCards = Array.from(document.querySelectorAll('[data-repo-item]'));
+      const repoButtons = Array.from(document.querySelectorAll('[data-repo-filter]'));
+
+      document.getElementById('repo-filters')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-repo-filter]');
+        if (!btn) return;
+        const filter = btn.dataset.repoFilter;
+        repoCards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.group !== filter;
+        });
+        repoButtons.forEach((b) => b.classList.toggle('active', b.dataset.repoFilter === filter));
+      });
+
+      // Timeline accordion
+      const eraCards = Array.from(document.querySelectorAll('[data-era-card]'));
+      function setExpandedEra(targetId) {
+        eraCards.forEach((card) => {
+          const isOpen = card.dataset.eraCard === targetId;
+          card.classList.toggle('active-era', isOpen);
+          const list = card.querySelector('.era-bullets');
+          if (list) list.hidden = !isOpen;
+          const label = card.querySelector('[data-era-label]');
+          if (label) label.textContent = isOpen ? 'Hide highlights ▲' : 'View highlights ▼';
+          const btn = card.querySelector('button[data-era-toggle]');
+          if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+
+      document.getElementById('visual-timeline')?.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-era-toggle]');
+        if (!trigger) return;
+        const id = trigger.dataset.eraToggle;
+        const card = eraCards.find((c) => c.dataset.eraCard === id);
+        const currentlyOpen = card?.classList.contains('active-era');
+        setExpandedEra(currentlyOpen ? null : id);
+      });
+
+      // Command Palette Search Modal
+      const searchModal = document.getElementById('search-modal');
+      const searchInput = document.getElementById('search-input');
+      const searchResults = document.getElementById('search-results');
+      let searchEntries = [];
+      try {
+        const raw = document.getElementById('search-index')?.textContent || '{}';
+        const parsed = JSON.parse(raw);
+        searchEntries = [...(parsed.talks || []), ...(parsed.posts || []), ...(parsed.repos || [])];
+      } catch (e) {}
+
+      function renderSearch(query) {
+        if (!searchResults) return;
+        const q = (query || '').trim().toLowerCase();
+        const matches = searchEntries
+          .filter((item) => !q || item.title.toLowerCase().includes(q) || (item.sub || '').toLowerCase().includes(q))
+          .slice(0, 12);
+
+        searchResults.replaceChildren();
+        if (!matches.length) {
+          const empty = document.createElement('div');
+          empty.className = 'search-empty';
+          empty.textContent = 'No matching talks, GDG events, blogs, or repos.';
+          searchResults.appendChild(empty);
+          return;
+        }
+
+        matches.forEach((m) => {
+          const link = document.createElement('a');
+          link.href = m.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'search-item';
+
+          const main = document.createElement('div');
+          main.className = 'search-item-main';
+
+          const title = document.createElement('div');
+          title.className = 'search-item-title';
+          title.textContent = m.title;
+
+          const sub = document.createElement('div');
+          sub.className = 'search-item-sub';
+          sub.textContent = m.sub || '';
+
+          main.appendChild(title);
+          main.appendChild(sub);
+
+          const badge = document.createElement('span');
+          badge.className = 'mono search-item-type';
+          badge.textContent = m.type;
+
+          link.appendChild(main);
+          link.appendChild(badge);
+          searchResults.appendChild(link);
+        });
+      }
+
+      function openSearch() {
+        if (!searchModal || !searchInput) return;
+        searchModal.hidden = false;
+        searchInput.value = '';
+        renderSearch('');
+        setTimeout(() => searchInput.focus(), 20);
+      }
+
+      function closeSearch() {
+        if (searchModal) searchModal.hidden = true;
+      }
+
+      document.getElementById('open-search')?.addEventListener('click', openSearch);
+      document.getElementById('close-search')?.addEventListener('click', closeSearch);
+      searchModal?.addEventListener('click', (e) => {
+        if (e.target === searchModal) closeSearch();
+      });
+      searchInput?.addEventListener('input', (e) => renderSearch(e.target.value));
+
+      // Invite to Speak Modal
+      const speakModal = document.getElementById('speak-modal');
+      function openSpeak() {
+        if (speakModal) speakModal.hidden = false;
+      }
+      function closeSpeak() {
+        if (speakModal) speakModal.hidden = true;
+      }
+
+      document.getElementById('open-speak-modal')?.addEventListener('click', openSpeak);
+      document.getElementById('close-speak-modal')?.addEventListener('click', closeSpeak);
+      speakModal?.addEventListener('click', (e) => {
+        if (e.target === speakModal) closeSpeak();
+      });
+
+      const copyBioBtn = document.getElementById('copy-bio-btn');
+      copyBioBtn?.addEventListener('click', () => {
+        const text = document.getElementById('speaker-bio-text')?.textContent?.trim() || '';
+        const onCopied = () => {
+          copyBioBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBioBtn.textContent = 'Copy Bio'; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            onCopied();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onCopied();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === 'Escape') {
+          closeSearch();
+          closeSpeak();
+        }
+      });
+
+      // Active nav highlight on scroll
+      const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
+      if ('IntersectionObserver' in window && navLinks.length) {
+        const setNavActive = (id) => {
+          navLinks.forEach((a) => a.classList.toggle('active', a.dataset.navTarget === id));
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setNavActive(entry.target.id);
+            });
+          },
+          { rootMargin: '-30% 0px -55% 0px', threshold: 0 },
+        );
+        navLinks.forEach((a) => {
+          const target = document.getElementById(a.dataset.navTarget);
+          if (target) observer.observe(target);
+        });
+      }
+    })();
+  </script>
 </Base>

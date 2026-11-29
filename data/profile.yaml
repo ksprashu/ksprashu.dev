@@ -4,19 +4,25 @@ handle: ksprashu
 role: APAC Lead, Developer Advocacy
 org: Google Cloud
 location: Bengaluru, India
-thesis: I build agentic AI systems that hold up in production, and help developers do the same.
+thesis: I build agentic AI systems that hold up in production, and help developers across APAC do the same.
 intro: >-
   Most AI work stops at the demo. I work on what comes after: agents that stay reliable with real data, at scale.
   Day to day that means MCP servers, multi-agent orchestration, context engineering and evals.
-  I lead Developer Advocacy for Google Cloud across India, Southeast Asia, Japan and Greater China.
-  Before that I spent 20 years building systems that had to work, at SAP, Apigee and Google Pay.
   I speak from what I've built, not what I've only read.
+speaker_availability: >-
+  Available for keynotes, GDG DevFests, developer summits, and podcasts across India & APAC on production
+  agentic AI, MCP, multi-agent orchestration, and AI-assisted engineering.
+speaker_bio: >-
+  Prashanth Subrahmanyam leads Cloud Developer Advocacy for APAC at Google, focused on making agentic AI systems
+  work reliably in production. With two decades of engineering experience spanning SAP, Apigee, and Google,
+  including reliability engineering at Google Pay, he brings practitioner depth to production MCP, multi-agent
+  orchestration, context engineering, and evaluation frameworks.
 links:
-  - { label: GitHub,   url: "https://github.com/ksprashu",          icon: github }
-  - { label: Medium,   url: "https://ksprashu.medium.com",          icon: medium }
-  - { label: LinkedIn, url: "https://www.linkedin.com/in/ksprashu/", icon: linkedin }
-  - { label: YouTube,  url: "https://www.youtube.com/@ksprashutv",   icon: youtube }
-  - { label: X,        url: "https://x.com/ksprashu",                icon: x }
+  - { label: YouTube,  display: "▶ YouTube · @ksprashutv", url: "https://www.youtube.com/@ksprashutv",   icon: youtube, featured: true }
+  - { label: Medium,   display: "Medium · @ksprashu",      url: "https://ksprashu.medium.com",          icon: medium }
+  - { label: GitHub,   display: "GitHub · ksprashu",       url: "https://github.com/ksprashu",          icon: github }
+  - { label: LinkedIn, display: "LinkedIn",                url: "https://www.linkedin.com/in/ksprashu/", icon: linkedin }
+  - { label: X,        display: "X",                       url: "https://x.com/ksprashu",                icon: x }
 youtube:
   channel_id: UCmpsMcGXH1MA56LXfrmaoRQ
   talks_playlist: PLH75nbpHhCqH4hmSthkriN8lMWZpKHYtr

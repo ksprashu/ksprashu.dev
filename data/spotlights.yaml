@@ -1,0 +1,31 @@
+# Featured video spotlight cards shown in the Speaking section.
+- id: jkUg7b4v9-w
+  url: https://www.youtube.com/watch?v=jkUg7b4v9-w
+  badge: "Keynote · 13m"
+  badgeTone: amber
+  fallback: thumb-fallback-2
+  meta: "MCP Dev Summit Bengaluru · Jun 2026"
+  title: Architecting Internet-Scale Agent Skills with Managed MCP
+  summary: >-
+    Solving the "2% problem" and agent sprawl with stateless MCP transports, Apigee zero-code MCP endpoints, and ADK.
+  channel: Agentic AI Foundation
+- id: x6IKPCpc4VM
+  url: https://www.youtube.com/watch?v=x6IKPCpc4VM
+  badge: "Session · 45m"
+  badgeTone: sky
+  fallback: thumb-fallback-1
+  meta: "Google I/O Connect India '26 · Aug 2026"
+  title: Build production-ready agents on Google Cloud
+  summary: >-
+    MCP servers, A2A agents, memory, evaluation, and reference architectures for moving multi-agent apps into enterprise production.
+  channel: Google for Developers India
+- id: JOXpBgb4Wk8
+  url: https://www.youtube.com/watch?v=JOXpBgb4Wk8
+  badge: "Podcast · 20m"
+  badgeTone: emerald
+  fallback: thumb-fallback-3
+  meta: "Google I/O Connect India · Jul 2026"
+  title: Stop Building AI Wrappers, Build Agents
+  summary: >-
+    REST API vs. MCP, harness engineering for long-running loops, local Gemma 4 models, and upskilling in the agentic era.
+  channel: "Telusko · Zero Fluff"
